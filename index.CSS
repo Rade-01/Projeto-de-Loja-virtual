@@ -1,0 +1,74 @@
+body {
+    background-color: #ffffea;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+div.formulario {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #7a959e;
+    padding: 20px;
+    border-radius: 30px;
+    border: 2px solid #3b2b46;
+    width: 400px;
+}
+
+fieldset {
+    border: 2px solid #3b2b46;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #a795a5;
+}
+
+fieldset legend {
+    border: 2px solid #3b2b46;
+    padding: 10px 10px;
+    text-align: center;
+    background-color: #3b2b46;
+    border-radius: 10px;
+    color: #ffffea;
+    
+}
+
+div.inputbox {
+    position: relative;
+}
+
+input.inputUser {
+    
+    background: none;
+    border: none;
+    border-bottom: 1px solid #000;
+    outline: none;
+    color: #000;
+    font-size: 15px;
+    width: 100%;
+    
+}
+
+label.labelUser { 
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    pointer-events: none;
+    transition: 0.5s;
+}
+
+input:focus ~ label, input:valid ~ label {
+    top: -20px;
+    color: #ffffea;
+    border-bottom: #ffffea;
+}
+
+button {
+    background-color: #3b2b46;
+    width: 100%;
+    border: none;
+    padding: 15px;
+    color: #ffffea;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 10px;
+}

@@ -36,34 +36,94 @@ if(isset($_POST['submit']))
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Criação de conta</title>
+    <link rel="stylesheet" href="index.CSS">
 </head>
 <body>
     <form action="index.php" method="POST">
-        <input type="text" name="nome_cliente" placeholder="Digite o seu nome!" required>
-        <br>
-        <input type= "email" name="email_cliente" placeholder="exemplo@email.com" required>
-        <br>
-        <input type="password" name="senha_cliente" placeholder="Crie uma senha!" required>
+        <div class="formulario">
+            <fieldset>
+                <legend>Criação de conta</legend>
+                <div class="inputbox">
+                <input type="text" name="nome_cliente" required class="inputUser">
+                <label for="nome_cliente" class="labelUser">Nome</label>
+                </div>
 
-        <br>
+                <br>
+                <br>
 
-        <input type="number" name="cep_cliente" placeholder="CEP ex: 12345678" id="CEP" required>
-        <button onclick="bora()">Verificar CEP</button>
+                <div class="inputbox">
+                <input type= "text" name="email_cliente" required class="inputUser">
+                <label for="email_cliente" class="labelUser">Email</label>
+                </div>
 
-        <br>
+                <br>
+                <br>
 
-        <input type="text" name="estado_cliente" placeholder="Digite seu Estado!" id="Estado" required>
-        <br>
-        <input type="text" name="cidade_cliente" placeholder="Digite sua Cidade!" id="Cidade" required>
-        <br>
-        <input type="text" name="bairro_cliente" placeholder="Digite seu Bairro!" id="Bairro" required>
-        <br>
-        <input type="text" name="rua_cliente" placeholder="Digite sua Rua!" id="Logradouro" required> 
-        <input type="number" name="casa_cliente" placeholder="Digite o número da sua casa!" required>
-        <br>
-        <button type="submit" name="submit">Criar!</button>
-    <form>
+                <div class="inputbox">
+                <input type="password" name="senha_cliente" required class="inputUser">
+                <label for="senha_cliente" class="labelUser">Senha</label>
+                </div>
 
+                <br>
+                <br>
+
+                <div class="inputbox">
+                <input type="number" name="cep_cliente" id="CEP" required class="inputUser">
+                <label for="cep_cliente" class="labelUser">CEP</label>
+                </div>
+
+                <br>
+                <button onclick="bora()">Verificar CEP</button>        
+                                                               
+                <br>
+                <br>
+                <br>
+
+                <div class="inputbox">
+                <input type="text" name="estado_cliente" id="Estado" required class="inputUser">
+                <label for="estado_cliente" class="labelUser">Estado</label>
+                </div>
+
+                <br>
+                <br>
+
+                <div class="inputbox">
+                <input type="text" name="cidade_cliente" id="Cidade" required class="inputUser">
+                <label for="cidade_cliente" class="labelUser">Cidade</label>
+                </div>
+
+                <br>
+                <br>
+
+                <div class="inputbox">
+                <input type="text" name="bairro_cliente" id="Bairro" required class="inputUser">
+                <label for="bairro_cliente" class="labelUser">Bairro</label>
+                </div>
+
+                <br>
+                <br>
+
+                <div class="inputbox">
+                <input type="text" name="rua_cliente" id="Logradouro" required class="inputUser">
+                <label for="rua_cliente" class="labelUser">Rua</label>
+                </div>
+
+                <br>
+                <br>
+
+                <div class="inputbox">
+                <input type="number" name="casa_cliente" required class="inputUser">
+                <label for="casa_cliente" class="labelUser">Número da Casa</label>
+                </div>
+                
+                <br>
+                <br>
+
+                <button type="submit" name="submit">Criar!</button>
+            </fieldset>
+        </div>
+    </form>
+    
     <script src="index.JS"></script>
 </body>
 </html>
