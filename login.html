@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="index.CSS">
+</head>
+<body>
+    <form action="testelogin.php" method="POST">
+    <div class="formulario">
+        <fieldset>
+            <legend>Login</legend>
+            <div class="inputbox">
+                <input type="text" name="email_cliente" required class="inputUser">
+                <label for="email_cliente" class="labelUser">Email</label>
+                </div>
+
+            <br>
+            <br>
+
+            <div class="inputbox">
+                <input type="password" name="senha_cliente" required class="inputUser">
+                <label for="senha_cliente" class="labelUser">Senha</label>
+            </div>
+
+            <br>
+            <br>
+
+            <button type="submit" name="submit" id="submit">Entrar</button>
+
+            <br>
+            <br>
+
+            <button type="button" onclick="window.location.href='cadastro.php'">Criar conta</button>
+        </fieldset>
+    </div>
+    </form>
+</body>
+</html>

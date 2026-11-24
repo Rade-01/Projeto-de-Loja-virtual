@@ -21,6 +21,8 @@ if(isset($_POST['submit']))
         $rua = $_POST['rua_cliente'];
         $casa = $_POST['casa_cliente'];
 
+            // ERRO DE SQL INJECTION, PRECISA SER RESOLVIDO COM PREPARED STATEMENTS
+            
         include_once('config.php');
 
         $result = mysqli_query($conn, "INSERT INTO cliente(nome, email, senha, cep, estado, cidade, bairro, rua, casa) 
@@ -39,7 +41,7 @@ if(isset($_POST['submit']))
     <link rel="stylesheet" href="index.CSS">
 </head>
 <body>
-    <form action="index.php" method="POST">
+    <form action="cadastro.php" method="POST">
         <div class="formulario">
             <fieldset>
                 <legend>Criação de conta</legend>
@@ -73,7 +75,7 @@ if(isset($_POST['submit']))
                 </div>
 
                 <br>
-                <button onclick="bora()">Verificar CEP</button>        
+                <button type="button" onclick="bora()">Verificar CEP</button>        
                                                                
                 <br>
                 <br>
@@ -120,6 +122,11 @@ if(isset($_POST['submit']))
                 <br>
 
                 <button type="submit" name="submit">Criar!</button>
+                
+                <br>
+                <br>
+
+                <button type="button" onclick="window.location.href='login.html'">Já tenho conta</button>
             </fieldset>
         </div>
     </form>
