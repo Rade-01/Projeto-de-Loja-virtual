@@ -21,12 +21,26 @@ if(isset($_POST['submit']))
         $rua = $_POST['rua_cliente'];
         $casa = $_POST['casa_cliente'];
 
-            // ERRO DE SQL INJECTION, PRECISA SER RESOLVIDO COM PREPARED STATEMENTS
             
         include_once('config.php');
+        
+        $stmt = mysqli_prepare($conn, "INSERT INTO cliente(nome, email, senha, cep, estado, cidade, bairro, rua, casa)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
-        $result = mysqli_query($conn, "INSERT INTO cliente(nome, email, senha, cep, estado, cidade, bairro, rua, casa) 
-        VALUES ('$nome', '$email', '$senha', '$cep', '$estado', '$cidade', '$bairro', '$rua', '$casa')");
+        try {
+            mysqli_stmt_bind_param($stmt, "ssssssssi", $nome, $email, $senha, $cep, $estado, $cidade, $bairro, $rua, $casa);
+            mysqli_stmt_execute($stmt);
+            echo "<script>alert('Conta criada com sucesso!');</script>";
+
+        } catch (Exception $e) {
+            if ($e->getCode() === 1062) {
+                echo "<script>alert('Erro: O email já está em uso. Por favor, escolha outro email.');</script>";
+            } else {
+                echo "<script>alert('Erro ao criar a conta');</script>";
+            }
+        }
+        mysqli_stmt_close($stmt);
+
     }
 ?>
 
