@@ -1,6 +1,18 @@
 <?php
 session_start();
 
+if (!isset($_SESSION['id_cliente']))
+    {
+        header('Location: login.html');
+        exit;
+    }
+
+if (empty($_SESSION['admin'])) 
+    {
+        header('Location: home.php');
+        exit;
+    }
+
 include_once('config.php');
 
 if(isset($_POST['submit']))
@@ -111,6 +123,11 @@ if(isset($_POST['submit']))
             <br>
 
             <button type="submit" name="submit">Cadastrar produto</button>
+
+            <br>
+            <br>
+
+            <button type="button" onclick="window.location.href='home.php'">Voltar</button>
 
         </fieldset>
     </div>

@@ -96,6 +96,23 @@ textarea.descricao {
 
 textarea.descricao::placeholder {
     color: #3b2b46;
+}
 
+div.navibar {
+    background-color: #7a959e;
+    text-align: right;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    position: absolute;
+    top: 0%;
+    width: 100%;
+    border-bottom: 2px solid #3b2b46;
+}
+
+a {
+    padding: 10px;
+    background-color: #a795a5;
+    border: 2px solid #3b2b46;
+    border-top: none;
 }
 
