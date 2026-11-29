@@ -14,14 +14,19 @@ if(isset($_POST['submit']))
         $nome = $_POST['nome_cliente'];
         $email = $_POST['email_cliente'];
         $senha = password_hash($_POST['senha_cliente'], PASSWORD_DEFAULT);
-        $cep = $_POST['cep_cliente'];
+        $cep = preg_replace('/\D/', '', $_POST['cep_cliente']);
         $estado = $_POST['estado_cliente'];
         $cidade = $_POST['cidade_cliente'];
         $bairro = $_POST['bairro_cliente'];
         $rua = $_POST['rua_cliente'];
         $casa = $_POST['casa_cliente'];
 
-            
+        if (strlen($cep) !== 8)
+            {
+                echo "<script>alert('CEP inválido! O CEP deve ter 8 dígitos.'); window.history.back();</script>";
+                exit;
+            }
+                    
         include_once('config.php');
         
         $stmt = mysqli_prepare($conn, "INSERT INTO cliente(nome, email, senha, cep, estado, cidade, bairro, rua, casa)
