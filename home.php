@@ -47,7 +47,7 @@ $resultado = $conn->query("SELECT * FROM produtos");
                         <form method="POST">
                             <input type="hidden" name="id_produto" value="<?= $p['id'] ?>">
                             <input type="number" name="quantidade" value="1" min="1" max="<?= $p['estoque_produto'] ?>">
-                            <button type="submit" formaction="comprar.php">Comprar</button>
+                            <button type="submit" formaction="confirmar.php">Comprar</button>
 
                             <br>
                             <br>

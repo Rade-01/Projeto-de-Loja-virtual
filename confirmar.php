@@ -44,6 +44,10 @@ $stmt = $conn->prepare("SELECT rua, casa, bairro, cidade, estado, cep FROM clien
 $stmt->bind_param("i", $id_cliente);
 $stmt->execute();
 $end = $stmt->get_result()->fetch_assoc();
+
+$frete = calcular_frete($end['cep']);
+$valor_frete = $frete['valor'] ?? 0;
+$total_final = $total + $valor_frete;
 ?>
 
 <!DOCTYPE html>
@@ -76,7 +80,13 @@ $end = $stmt->get_result()->fetch_assoc();
             </div>
         <?php endforeach; ?>
 
-        <p class="preco">Total: R$ <?= number_format($total, 2, ',', '.') ?></p>
+        <p class="resumo">Produtos: R$ <?= number_format($total, 2, ',', '.') ?></p>
+
+        <?php if ($frete !== null): ?>
+            <p class="resumo">Frete (<?= htmlspecialchars($frete['regiao']) ?>): R$ <?= number_format($frete['valor'], 2, ',', '.') ?></p>
+        <?php endif; ?>
+
+        <p class="preco">Total: R$ <?= number_format($total_final, 2, ',', '.') ?></p>
 
         <h2>Entrega</h2>
         <p>
@@ -87,6 +97,8 @@ $end = $stmt->get_result()->fetch_assoc();
 
         <?php if ($sem_estoque): ?>
             <p>Algum item tem quantidade maior que o estoque disponível. Volte e ajuste o pedido.</p>
+        <?php elseif ($frete === null): ?>
+            <p>Não foi possível calcular o frete para o CEP do seu cadastro.</p>
         <?php else: ?>
             <form action="comprar.php" method="POST">
                 <input type="hidden" name="origem" value="<?= $origem ?>">

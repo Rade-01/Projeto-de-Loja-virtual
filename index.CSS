@@ -1,6 +1,14 @@
+:root {
+    --creme: #ffffea;
+    --roxo: #3b2b46;
+    --lilas: #a795a5;
+    --perigo: #9b2c2c;
+}
+
 body {
     background-color: #ffffea;
     font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
 }
 
 div.formulario {
@@ -29,7 +37,6 @@ fieldset legend {
     background-color: #3b2b46;
     border-radius: 10px;
     color: #ffffea;
-    
 }
 
 div.inputbox {
@@ -37,7 +44,6 @@ div.inputbox {
 }
 
 input.inputUser {
-    
     background: none;
     border: none;
     border-bottom: 1px solid #000;
@@ -45,10 +51,9 @@ input.inputUser {
     color: #000;
     font-size: 15px;
     width: 100%;
-    
 }
 
-label.labelUser { 
+label.labelUser {
     position: absolute;
     top: 0px;
     left: 0px;
@@ -59,7 +64,6 @@ label.labelUser {
 input:focus ~ label, input:valid ~ label {
     top: -20px;
     color: #ffffea;
-    border-bottom: #ffffea;
 }
 
 button {
@@ -82,7 +86,7 @@ textarea.descricao {
     resize: none;
     background: #7a959e;
     border: 2px solid #3b2b46;
-    color: #000 ;
+    color: #000;
     font-size: 15px;
     width: 100%;
     height: 100px;
@@ -103,9 +107,12 @@ div.navibar {
     text-align: right;
     padding-top: 10px;
     padding-bottom: 10px;
+    padding-right: 12px;
     position: absolute;
     top: 0%;
+    left: 0;
     width: 100%;
+    box-sizing: border-box;
     border-bottom: 2px solid #3b2b46;
 }
 
@@ -114,5 +121,257 @@ a {
     background-color: #a795a5;
     border: 2px solid #3b2b46;
     border-top: none;
+    color: var(--roxo);
+    text-decoration: none;
+    font-weight: bold;
 }
 
+div.navibar span {
+    margin-right: 14px;
+    color: var(--roxo);
+    font-weight: bold;
+}
+
+div.navibar a {
+    margin-left: 4px;
+}
+
+div.navibar a:hover {
+    background-color: var(--creme);
+}
+
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+}
+
+.catalogo > p {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--roxo);
+}
+
+.produto {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 2px solid var(--roxo);
+    border-radius: 15px;
+    padding: 15px;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.produto:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(59, 43, 70, 0.25);
+}
+
+.produto img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    background-color: var(--lilas);
+    margin-bottom: 12px;
+}
+
+.produto h2 {
+    margin: 0 0 6px;
+    font-size: 1.15em;
+    color: var(--roxo);
+}
+
+.produto h2 + p {
+    margin: 0 0 10px;
+    font-size: 0.9em;
+    color: #5a5a5a;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.produto .preco {
+    margin: auto 0 14px;
+    font-size: 1.4em;
+    font-weight: bold;
+    color: var(--roxo);
+}
+
+.produto > p:last-child {
+    margin: 0;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--perigo);
+    border: 2px dashed var(--perigo);
+    border-radius: 10px;
+}
+
+.produto form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.produto form br {
+    display: none;
+}
+
+.produto input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 2px solid var(--roxo);
+    border-radius: 10px;
+    background-color: var(--creme);
+    color: var(--roxo);
+    font-size: 15px;
+    text-align: center;
+}
+
+.produto button {
+    padding: 12px;
+}
+
+.produto button[formaction="carrinho.php"] {
+    background-color: transparent;
+    color: var(--roxo);
+}
+
+.produto button[formaction="carrinho.php"]:hover {
+    background-color: var(--lilas);
+}
+
+.carrinho,
+.confirmacao {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+}
+
+.carrinho h1,
+.confirmacao h1 {
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    font-size: 1.8em;
+    color: var(--roxo);
+    border-bottom: 3px solid var(--lilas);
+}
+
+.carrinho > br,
+.confirmacao > br {
+    display: none;
+}
+
+.item-carrinho {
+    background-color: #ffffff;
+    border: 2px solid var(--roxo);
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 14px;
+}
+
+.item-carrinho h2 {
+    margin: 0 0 8px;
+    font-size: 1.1em;
+    color: var(--roxo);
+}
+
+.item-carrinho p {
+    margin: 4px 0;
+    color: #5a5a5a;
+}
+
+.item-carrinho p:nth-of-type(3) {
+    font-weight: bold;
+    color: var(--roxo);
+}
+
+.item-carrinho form {
+    margin-top: 10px;
+}
+
+.item-carrinho button {
+    width: auto;
+    padding: 8px 16px;
+    font-size: 14px;
+    background-color: transparent;
+    color: var(--perigo);
+    border-color: var(--perigo);
+}
+
+.item-carrinho button:hover {
+    background-color: var(--perigo);
+    color: #ffffff;
+}
+
+.carrinho .preco,
+.confirmacao .preco {
+    margin: 20px 0;
+    text-align: right;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--roxo);
+}
+
+.carrinho > p:not(.preco) {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--roxo);
+}
+
+.confirmacao > h2 {
+    margin: 24px 0 10px;
+    font-size: 1.2em;
+    color: var(--roxo);
+}
+
+.confirmacao > h2 + p {
+    margin: 0 0 20px;
+    padding: 14px 20px;
+    line-height: 1.6;
+    background-color: #ffffff;
+    border: 2px solid var(--roxo);
+    border-radius: 12px;
+}
+
+.carrinho > form button,
+.confirmacao > form button {
+    padding: 16px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.confirmacao a,
+.carrinho > button {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    text-align: center;
+    background-color: transparent;
+    color: var(--roxo);
+    border: 2px solid var(--roxo);
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.confirmacao a:hover,
+.carrinho > button:hover {
+    background-color: var(--lilas);
+    color: var(--roxo);
+}
+
+.confirmacao .resumo {
+    margin: 4px 0;
+    text-align: right;
+    color: #5a5a5a;
+}

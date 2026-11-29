@@ -67,7 +67,7 @@ foreach ($itens as $i)
 
             <p class="preco">Total: R$ <?= number_format($total, 2, ',', '.') ?></p>
 
-            <form action="comprar.php" method="POST">
+            <form action="confirmar.php" method="POST">
                 <input type="hidden" name="origem" value="carrinho">
                 <button type="submit">Finalizar compra</button>
             </form>
@@ -78,7 +78,7 @@ foreach ($itens as $i)
         <br>
         <br>
         
-        <button type="submit" onclick="window.location.href='home.php'">Continuar Comprando</button>
+        <button type="button" onclick="window.location.href='home.php'">Continuar Comprando</button>
     </div>
 </body>
 </html>
